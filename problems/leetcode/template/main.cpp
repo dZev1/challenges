@@ -1,33 +1,53 @@
-#include <iostream>
 #include <algorithm>
-#include <vector>
-#include <queue>
+#include <bits/stdc++.h>
+#include <ranges>
 
 using namespace std;
 
-class Solution
-{
-  void function() {
+class Solution {
+public:
+/*
+int largestAltitude(vector<int> &gain) {
+  size_t n = gain.size();
+  vector<int> altitudes = {0};
 
+  for (size_t i = 1; i < n + 1; i++) {
+    altitudes.push_back(altitudes.at(i - 1) + gain.at(i - 1));
+  }
+  auto it = max_element(altitudes.begin(), altitudes.end());
+  return *it.base();
+}
+*/
+
+  int largestAltitude(vector<int> &gain) {
+    int curr_alt = 0;
+    int max_alt = 0;
+
+    for (auto g : gain) {
+      curr_alt += g;
+      max_alt = max(curr_alt, max_alt);
+    }
+    return max_alt;
   }
 };
 
-int main(void)
-{
-    Solution *sol = new Solution();
+int main(void) {
+  Solution *sol = new Solution();
 
-    int n;
-    cin >> n;
-    vector<vector<int>> edges(n);
-    for (int i = 0; i < n; i++)
-    {
-        vector<int> edge(3);
-        cin >> edge[0] >> edge[1] >> edge[2];
+  int cases;
+  cin >> cases;
 
-        edges[i] = edge;
+  for (; cases > 0; cases--) {
+    size_t size;
+    cin >> size;
+    vector<int> vec;
+    for (size_t i = 0; i < size; i++) {
+      int num;
+      cin >> num;
+      vec.push_back(num);
     }
 
-    cout << sol->minCost(n, edges) << endl;
-
-    return 0;
+    cout << sol->largestAltitude(vec) << "\n";
+  }
+  return 0;
 }
