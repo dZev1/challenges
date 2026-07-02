@@ -1,3 +1,4 @@
+node_modules/
 __pycache__/
 .*_cache/
 .venv/
@@ -8,3 +9,5 @@ env/
 *.pyc
 *.pyo
 *.pyd
+*.d.ts*
+*.js.*
