@@ -1,38 +1,25 @@
-#include <algorithm>
 #include <bits/stdc++.h>
-#include <ranges>
+#include <cstdlib>
+#include <print>
+#include <unordered_set>
 
 using namespace std;
 
 class Solution {
 public:
-/*
-int largestAltitude(vector<int> &gain) {
-  size_t n = gain.size();
-  vector<int> altitudes = {0};
-
-  for (size_t i = 1; i < n + 1; i++) {
-    altitudes.push_back(altitudes.at(i - 1) + gain.at(i - 1));
-  }
-  auto it = max_element(altitudes.begin(), altitudes.end());
-  return *it.base();
-}
-*/
-
-  int largestAltitude(vector<int> &gain) {
-    int curr_alt = 0;
-    int max_alt = 0;
-
-    for (auto g : gain) {
-      curr_alt += g;
-      max_alt = max(curr_alt, max_alt);
+  bool containsDuplicate(vector<int> &nums) {
+    unordered_set<int> numSet(nums.size());
+    for (auto num : nums) {
+      if (numSet.contains(num))
+        return true;
+      numSet.insert(num);
     }
-    return max_alt;
+    return false;
   }
 };
 
 int main(void) {
-  Solution *sol = new Solution();
+  Solution sol = Solution();
 
   int cases;
   cin >> cases;
@@ -46,8 +33,6 @@ int main(void) {
       cin >> num;
       vec.push_back(num);
     }
-
-    cout << sol->largestAltitude(vec) << "\n";
+    std::println("{}", sol.containsDuplicate(vec));
   }
-  return 0;
 }

@@ -1,0 +1,11 @@
+5
+anagram
+nagaram
+rat
+car
+racecar
+carrace
+jam
+jar
+mojang
+ganjom
