@@ -33,47 +33,15 @@ ll pt1(const string &line) {
 }
 
 ll pt2(const string &line) {
-  ll res = 0;
-  unordered_map<char, int> stack;
-  stack['r'] = 0;
-  stack['o'] = 0;
-  stack['y'] = 0;
-  stack['g'] = 0;
-  stack['b'] = 0;
-  stack['v'] = 0;
-  for (auto &c : line) {
-    stack[c]++;
-  }
-  while (stack['r'] > 0) {
-    res += 6;
-    stack['r']--;
-  }
-  res += 5; // moverse a V
-  stack['v']--;
-  while (stack['v'] > 0) {
-    res += 6;
-    stack['v']--;
-  }
-  res += 5; // moverse a B
-  stack['b']--;
-  while (stack['b'] > 0) {
-    res += 6;
-    stack['b']--;
-  }
-  res += 5; // moverse a G
-  stack['g']--;
-  while (stack['g'] > 0) {
-    res += 6;
-    stack['g']--;
-  }
-  res += 4; // se que en mi input no hay Y
-  stack['o']--;
-  while (stack['o'] > 0) {
-    res += 6;
-    stack['o']--;
+  unordered_map<char, int> count;
+  for (auto &c : line) count[c]++;
+
+  string newWay;
+  for (auto &c : string("rvbgyo")) {
+      newWay.append(count[c], c);
   }
 
-  return res;
+  return pt1(newWay);
 }
 
 int main() {
